@@ -251,7 +251,10 @@ function selectChapter(chapter){
 }
 
 function syncFromHash(){
-  const id=decodeURIComponent(location.hash.slice(1));
+  let id=location.hash.slice(1);
+  try { id=decodeURIComponent(id); } catch (error) {
+    if (!(error instanceof URIError)) throw error;
+  }
   const chapter=CHAPS.find(ch=>anchor(ch.k)===id);
   const item=SEARCH_ITEMS.find(it=>termAnchor(it)===id);
   active=chapter?chapter.k:(item?item.c:null);
